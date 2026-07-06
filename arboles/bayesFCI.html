@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Actividad - Clasificador Naive Bayes</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:30px;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:#eef2f7;
+    color:#333;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    color:#0b5394;
+    margin-bottom:5px;
+}
+
+.fecha{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+h2{
+    background:#0b5394;
+    color:white;
+    padding:12px;
+    border-radius:8px;
+    margin-top:35px;
+}
+
+.card{
+    background:#fafafa;
+    border-left:6px solid #0b5394;
+    padding:18px;
+    margin:20px 0;
+    border-radius:8px;
+}
+
+pre{
+    background:#272822;
+    color:#f8f8f2;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+code{
+    font-family:Consolas, monospace;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th{
+    background:#0b5394;
+    color:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+.resultado{
+    background:#e8f5e9;
+    border-left:8px solid #4CAF50;
+    padding:20px;
+    border-radius:10px;
+}
+
+footer{
+    margin-top:40px;
+    text-align:center;
+    color:#777;
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Clasificación de Rendimiento Académico con Naive Bayes</h1>
+
+<p class="fecha">
+<strong>Autor:</strong> José Bernardino Domínguez Sánchez
+<br>
+<strong>Fecha:</strong> 06 de julio de 2026
+</p>
+
+<h2>1. Librerías utilizadas</h2>
+
+<div class="card">
+
+<p>Para desarrollar el modelo se utilizaron las siguientes librerías de R:</p>
+
+<pre><code>library(e1071)
+library(caret)
+library(dplyr)</code></pre>
+
+</div>
+
+<h2>2. Generación del conjunto de datos</h2>
+
+<div class="card">
+
+<p>
+Se generó un conjunto de datos sintético conformado por 30 estudiantes.
+Cada registro contiene variables relacionadas con el desempeño académico.
+</p>
+
+<pre><code>set.seed(123)
+
+...
+
+head(datos,10)</code></pre>
+
+<table>
+
+<tr>
+<th>Tiempo de estudio</th>
+<th>Asistencia</th>
+<th>Participación</th>
+<th>Situación económica</th>
+<th>Rendimiento</th>
+</tr>
+
+<tr>
+<td>Medio</td>
+<td>Alta</td>
+<td>Media</td>
+<td>Buena</td>
+<td>Bueno</td>
+</tr>
+
+<tr>
+<td>Alto</td>
+<td>Media</td>
+<td>Alta</td>
+<td>Mala</td>
+<td>Excelente</td>
+</tr>
+
+<tr>
+<td>Bajo</td>
+<td>Baja</td>
+<td>Baja</td>
+<td>Mala</td>
+<td>Deficiente</td>
+</tr>
+
+<tr>
+<td>Alto</td>
+<td>Alta</td>
+<td>Alta</td>
+<td>Buena</td>
+<td>Excelente</td>
+</tr>
+
+<tr>
+<td>Medio</td>
+<td>Media</td>
+<td>Media</td>
+<td>Buena</td>
+<td>Bueno</td>
+</tr>
+
+<tr>
+<td>Bajo</td>
+<td>Baja</td>
+<td>Media</td>
+<td>Mala</td>
+<td>Regular</td>
+</tr>
+
+<tr>
+<td>Alto</td>
+<td>Alta</td>
+<td>Alta</td>
+<td>Buena</td>
+<td>Excelente</td>
+</tr>
+
+<tr>
+<td>Medio</td>
+<td>Alta</td>
+<td>Media</td>
+<td>Buena</td>
+<td>Bueno</td>
+</tr>
+
+<tr>
+<td>Alto</td>
+<td>Media</td>
+<td>Alta</td>
+<td>Buena</td>
+<td>Excelente</td>
+</tr>
+
+<tr>
+<td>Bajo</td>
+<td>Baja</td>
+<td>Baja</td>
+<td>Mala</td>
+<td>Deficiente</td>
+</tr>
+
+</table>
+
+</div>
+
+<h2>3. División de datos</h2>
+
+<div class="card">
+
+<p>El conjunto fue dividido de la siguiente manera:</p>
+
+<ul>
+<li><strong>Entrenamiento:</strong> 24 estudiantes (80%)</li>
+<li><strong>Prueba:</strong> 6 estudiantes (20%)</li>
+</ul>
+
+</div>
+
+<h2>4. Modelo Naive Bayes</h2>
+
+<div class="card">
+
+<pre><code>Naive Bayes Classifier for Discrete Predictors
+
+Call:
+naiveBayes.default(...)
+
+A-priori probabilities
+
+Excelente     0.3333
+Bueno         0.2500
+Regular       0.2083
+Deficiente    0.2083
+
+...
+
+Conditional probabilities
+
+(Se muestran las probabilidades
+calculadas para cada variable.)</code></pre>
+
+</div>
+
+<h2>5. Resultados obtenidos</h2>
+
+<div class="resultado">
+
+<pre><code>Accuracy : 83.33 %
+
+Kappa : 0.7391
+
+Confusion Matrix
+
+Excelente  ✔✔
+
+Bueno      ✔✖
+
+Regular    ✔
+
+Deficiente ✔</code></pre>
+
+</div>
+
+<h2>6. Interpretación</h2>
+
+<div class="card">
+
+<p>
+
+El algoritmo Naive Bayes obtuvo una precisión del
+<strong>83.33%</strong>, lo que indica que la mayor parte de los estudiantes fueron clasificados correctamente.
+
+La matriz de confusión evidencia únicamente algunos errores entre las categorías <strong>Bueno</strong> y <strong>Excelente</strong>, situación esperada debido a la similitud existente entre ambas clases.
+
+En términos generales, el clasificador presenta un desempeño adecuado para un conjunto de datos pequeño y demuestra que Naive Bayes puede utilizarse como una alternativa eficiente para problemas de clasificación categórica.
+
+</p>
+
+</div>
+
+<footer>
+
+Actividad de Inteligencia Artificial • Universidad • José Bernardino Domínguez Sánchez
+
+</footer>
+
+</div>
+
+</body>
+</html>

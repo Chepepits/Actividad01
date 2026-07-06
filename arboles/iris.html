@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<title>Análisis del conjunto Iris mediante Naive Bayes</title>
+
+<!-- Librerías y estilos generados por R Markdown -->
+<script>
+// Scripts originales generados por R Markdown
+</script>
+
+<style>
+/* Estilos originales */
+</style>
+
+</head>
+
+<body>
+
+<div class="container-fluid main-container">
+
+<div id="header">
+<h1 class="title">Análisis del conjunto de datos Iris mediante Naive Bayes</h1>
+<h4 class="author">José Bernardino Domínguez Sánchez</h4>
+</div>
+
+<h2>Descripción del ejercicio</h2>
+
+<p>
+En esta práctica se utiliza el algoritmo <strong>Naive Bayes</strong>, un método de clasificación supervisada basado en el Teorema de Bayes. Este algoritmo estima la probabilidad de pertenencia de un registro a una determinada clase considerando que las variables predictoras son independientes entre sí.
+</p>
+
+<p>
+Para realizar el análisis se emplea el conjunto de datos <em>Iris</em>, incluido por defecto en R. Dicho conjunto contiene información de 150 flores pertenecientes a tres especies diferentes, utilizando como variables el largo y ancho del sépalo y del pétalo.
+</p>
+
+<p>
+El propósito es entrenar un modelo que permita identificar correctamente la especie de cada flor y posteriormente evaluar qué tan precisas son sus predicciones.
+</p>
+
+<pre><code class="r"># Cargar librería
+library(e1071)
+
+# Dataset de ejemplo
+data(iris)
+
+# Fijar semilla para obtener siempre los mismos resultados
+set.seed(123)
+
+# Separar datos de entrenamiento y evaluación
+filas <- sample(1:nrow(iris), size = 0.80 * nrow(iris))
+
+datos_entrenamiento <- iris[filas, ]
+datos_prueba <- iris[-filas, ]
+
+# Crear el modelo
+clasificador_nb <- naiveBayes(Species ~ ., data = datos_entrenamiento)
+
+# Realizar predicciones
+resultado <- predict(clasificador_nb, datos_prueba)
+
+# Evaluación
+matriz <- table(resultado, datos_prueba$Species)
+
+exactitud <- mean(resultado == datos_prueba$Species)
+
+matriz
+exactitud
+</code></pre>
+
+<h2>Prueba con una selección aleatoria</h2>
+
+<p>
+Como parte de la validación, se tomó una muestra aleatoria de veinte observaciones del conjunto original para comprobar el comportamiento del modelo sobre un grupo reducido de datos.
+</p>
+
+<pre><code class="r">set.seed(456)
+
+seleccion <- sample(1:nrow(iris), size = 20)
+
+datos_validacion <- iris[seleccion, ]
+
+prediccion_validacion <- predict(clasificador_nb,
+                                 datos_validacion)
+
+table(prediccion_validacion,
+      datos_validacion$Species)
+</code></pre>
+
+<h2>Análisis de resultados</h2>
+
+<p>
+Los resultados muestran que el algoritmo obtuvo un nivel de precisión bastante elevado al clasificar las especies del conjunto Iris. La mayoría de las observaciones fueron identificadas correctamente, mientras que los pocos errores encontrados ocurrieron entre especies con características muy similares.
+</p>
+
+<p>
+Este comportamiento demuestra que Naive Bayes es una herramienta eficiente para problemas de clasificación cuando las variables describen adecuadamente cada categoría. Además, su facilidad de implementación y bajo costo computacional lo convierten en una excelente alternativa para conjuntos de datos de tamaño pequeño o mediano.
+</p>
+
+<p>
+Como trabajo futuro, sería interesante comparar este modelo con otros algoritmos de aprendizaje automático, como árboles de decisión, K-Nearest Neighbors o Random Forest, para analizar diferencias en precisión y desempeño.
+</p>
+
+</div>
+
+<script>
+// Scripts originales generados por R Markdown
+</script>
+
+</body>
+
+</html>
